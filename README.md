@@ -29,7 +29,7 @@
 1. 按 [运行环境.md](运行环境.md) 恢复 Python 环境、安装依赖（下载器已随仓库提供）。
 2. 配置转写服务：复制 `.env.example` 到工程的上一级目录 `.env`（与 `面经工程/` 同级，例如 `../.env`）或设置同名环境变量（环境变量优先）。内置实现为智谱 GLM-ASR-2512（作者自用），填写 `ZHIPUAI_API_KEY` 即可；可选 `ASR_MODEL` 覆盖模型。若使用其他 ASR 服务，修改 `scripts/audio.py` 的 `settings()` 与 `send_segment()` 两个函数。
 3. （可选）复制 `profile.example.md` 为 `profile.local.md` 填写个人筛选偏好与统计口径（不入库、可随时改）。
-4. 在 `data/batches/<批次名>/` 准备 `来源.json`（字段说明见 [工作流.md](工作流.md)；`data/` 不入库）。
+4. 将 [来源.example.json](来源.example.json) 复制到新批次目录 `data/batches/<批次名>/` 并改名为 `来源.json`。示例为虚构占位数据，删除不用的条目，按[工作流](工作流.md#来源与批次控制)核验并替换后再下载。
 5. 从工程根目录执行：
 
 ```bash

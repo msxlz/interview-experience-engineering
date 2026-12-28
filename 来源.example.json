@@ -1,0 +1,34 @@
+{
+  "works": [
+    {
+      "id": "0000000000000000001",
+      "kind": "video",
+      "title": "示例公司后端实习一面",
+      "author": "示例作者甲",
+      "url": "https://www.douyin.com/video/0000000000000000001",
+      "detail_verified": true,
+      "expected_files": 1
+    },
+    {
+      "id": "0000000000000000002",
+      "kind": "note",
+      "title": "示例公司 AI 应用开发二面",
+      "author": "示例作者乙",
+      "url": "https://www.douyin.com/note/0000000000000000002",
+      "detail_verified": true,
+      "title_check": "AI 应用开发二面",
+      "expected_files": 3
+    },
+    {
+      "id": "local-0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "note",
+      "title": "本地面经示例",
+      "author": "本地导入（原帖未核）",
+      "local_files": [
+        "本地/示例面经/01.jpg",
+        "本地/示例面经/02.jpg"
+      ],
+      "expected_files": 2
+    }
+  ]
+}

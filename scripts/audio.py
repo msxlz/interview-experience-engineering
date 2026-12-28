@@ -70,6 +70,16 @@ def settings(dotenv):
     return key, base + "/audio/transcriptions"
 
 
+def validate_model(model):
+    if not isinstance(model, str) or not re.fullmatch(r"[A-Za-z0-9._-]+", model):
+        raise ValueError("ASR_MODEL 配置无效")
+    return model
+
+
+def transcript_path(folder, work_id, model):
+    return folder / f"{work_id}.{validate_model(model).upper()}.无热词.jsonl"
+
+
 def model_name(dotenv):
     """读取 ASR_MODEL（也兼容旧的 ZHIPUAI_ASR_MODEL），缺省为内置的 glm-asr-2512。"""
     configured = {}
@@ -80,9 +90,7 @@ def model_name(dotenv):
                 configured[name.strip()] = value.strip().strip("\"'")
     model = (os.environ.get("ASR_MODEL") or os.environ.get("ZHIPUAI_ASR_MODEL") or
              configured.get("ASR_MODEL") or configured.get("ZHIPUAI_ASR_MODEL") or DEFAULT_MODEL).strip()
-    if not model or not re.fullmatch(r"[A-Za-z0-9._-]+", model):
-        raise ValueError("ASR_MODEL 配置无效")
-    return model
+    return validate_model(model)
 
 
 def send_segment(session, endpoint, wav, model):
@@ -154,7 +162,7 @@ def format_text(path, rows, bounds):
 
 def transcribe(source, out, work_id, digest, allow_upload, dotenv):
     model = model_name(dotenv)
-    raw = out / f"{work_id}.{model.upper()}.无热词.jsonl"
+    raw = transcript_path(out, work_id, model)
     plain = raw.with_suffix(".txt")
     plan_path = out / f"{work_id}.转写计划.json"
     identity = {"work_id": work_id, "model": model, "hotwords": False, "sample_rate": RATE, "sha256": digest}

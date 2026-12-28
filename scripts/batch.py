@@ -11,7 +11,7 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-from audio import transcribe
+from audio import DEFAULT_MODEL, transcribe, transcript_path
 
 ROOT = Path(__file__).resolve().parents[1]
 BATCHES = ROOT / "data" / "batches"
@@ -251,9 +251,11 @@ def status(batch, works):
                                   for suffix in ("md", "json"))}
         if work["kind"] == "video":
             folder = batch / "转写文本"
-            plan = folder / f"{work_id}.转写计划.json"
-            raw = folder / f"{work_id}.GLM-ASR-2512.无热词.jsonl"
-            expected = read_json(plan)["segments"] if plan.is_file() else None
+            plan_path = folder / f"{work_id}.转写计划.json"
+            plan = read_json(plan_path) if plan_path.is_file() else {}
+            # 历史批次使用当时的模型，不受当前环境配置变更影响。
+            raw = transcript_path(folder, work_id, plan.get("model", DEFAULT_MODEL))
+            expected = plan.get("segments")
             successes = {row["segment"] for row in read_lines(raw) if row["status"] == "success"} if raw.is_file() else set()
             item["transcription"] = {"successful_segments": len(successes), "expected_segments": expected,
                                      "corrected": (folder / f"{work_id}.上下文校正.txt").is_file()}
