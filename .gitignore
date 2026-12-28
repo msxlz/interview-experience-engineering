@@ -1,0 +1,8 @@
+/.runtime/
+/data/
+__pycache__/
+*.pyc
+.env
+.cookies.json
+cookies.json
+profile.local.md

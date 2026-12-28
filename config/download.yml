@@ -1,0 +1,18 @@
+link: []
+thread: 1
+retry_times: 1
+music: false
+video: true
+cover: false
+json: false
+database: false
+auto_cookie: true
+browser_fallback:
+  enabled: false
+filename_template: "{id}"
+folder_template: "{id}"
+avatar: false
+author_url: false
+homepage_screenshot: false
+comments:
+  enabled: false
